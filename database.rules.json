@@ -1,0 +1,55 @@
+{
+ "rules":{
+   ".read":false, ".write":false,
+   "FoodItems":{".read":"auth != null"},
+   "Promotions":{".read":"auth != null"},
+   "User":{"$uid":{
+     ".read":"auth != null && auth.uid == $uid",
+     ".write":"auth != null && auth.uid == $uid && newData.exists()",
+     ".validate":"newData.hasChildren(['Name','Phone','Email'])",
+     "Name":{".validate":"newData.isString() && newData.val().length > 0 && newData.val().length <= 80"},
+     "Phone":{".validate":"newData.isString() && newData.val().length > 0 && newData.val().length <= 25"},
+     "Email":{".validate":"newData.isString() && newData.val() == auth.token.email"},
+     "$other":{".validate":false}
+   }},
+   "Orders":{
+     ".indexOn":["userId"],
+     ".read":"auth != null && query.orderByChild == 'userId' && query.equalTo == auth.uid",
+     "$id":{
+       ".read":"auth != null && data.child('userId').val() == auth.uid",
+       ".write":"auth != null && !data.exists() && newData.child('userId').val() == auth.uid",
+       ".validate":"newData.hasChildren(['userId','date','created','subtotal','tax','delivery','total','items']) && newData.child('items').hasChild('item0') && newData.child('delivery').val() == 10 && (newData.child('total').val() - newData.child('subtotal').val() - newData.child('tax').val() - 10) < 0.001 && (newData.child('total').val() - newData.child('subtotal').val() - newData.child('tax').val() - 10) > -0.001 && (newData.child('tax').val() - newData.child('subtotal').val() * 0.02) < 0.0051 && (newData.child('tax').val() - newData.child('subtotal').val() * 0.02) > -0.0051",
+       "userId":{".validate":"newData.val() == auth.uid"},
+       "date":{".validate":"newData.isString()"},
+       "created":{".validate":"newData.isNumber()"},
+       "subtotal":{".validate":"newData.isNumber() && newData.val() > 0"},
+       "tax":{".validate":"newData.isNumber() && newData.val() >= 0"},
+       "delivery":{".validate":"newData.isNumber()"},
+       "total":{".validate":"newData.isNumber() && newData.val() > 0"},
+       "items":{"$item":{
+          ".validate":"newData.hasChildren(['title','quantity','price'])",
+          "title":{".validate":"newData.isString()"},
+          "quantity":{".validate":"newData.isNumber() && newData.val() >= 1 && newData.val() % 1 == 0"},
+          "price":{".validate":"newData.isNumber() && newData.val() > 0"},
+          "$other":{".validate":false}
+       }},
+       "$other":{".validate":false}
+     }
+   },
+   "Feedback":{"$id":{
+      ".write":"auth != null && root.child('Orders').child($id).child('userId').val() == auth.uid && newData.child('userId').val() == auth.uid",
+      ".validate":"newData.hasChildren(['Name','Comment','userId'])",
+      "Comment":{".validate":"newData.isString() && newData.val().length <= 1000"},
+      "Name":{".validate":"newData.isString() && newData.val().length <= 80"},
+      "userId":{".validate":"newData.val() == auth.uid"},
+      "$other":{".validate":false}
+   }},
+   "Rating":{"$id":{
+      ".write":"auth != null && root.child('Orders').child($id).child('userId').val() == auth.uid && newData.child('userId').val() == auth.uid",
+      ".validate":"newData.hasChildren(['RatedValue','userId'])",
+      "RatedValue":{".validate":"newData.isNumber() && newData.val() >= 0 && newData.val() <= 5"},
+      "userId":{".validate":"newData.val() == auth.uid"},
+      "$other":{".validate":false}
+   }}
+ }
+}

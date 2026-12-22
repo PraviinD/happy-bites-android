@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Glide 4.8 ships a notification image target. This app loads images into ImageViews only.
+         Keep notification checks active for all application code. -->
+    <issue id="NotificationPermission">
+        <ignore regexp=".*usage from com\.bumptech\.glide\.request\.target\.NotificationTarget.*" />
+    </issue>
+</lint>

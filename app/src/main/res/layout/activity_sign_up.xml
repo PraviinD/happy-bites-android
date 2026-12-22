@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:fillViewport="true" xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activity.SignUp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="190dp"
+            android:layout_height="190dp"
+            android:layout_marginTop="20dp"
+            android:src="@drawable/logo" android:contentDescription="@null" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:letterSpacing="0.03"
+            android:text="@string/label_sign_up"
+            android:textColor="@color/black"
+            android:textSize="35sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/inputUsername"
+            android:inputType="textPersonName"
+            android:layout_width="match_parent" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:hint="@string/label_username_alt_alt"
+            android:paddingStart="20dp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/inputEmail"
+            android:inputType="textEmailAddress"
+            android:layout_width="match_parent" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="5dp"
+            android:hint="@string/label_email_alt"
+            android:paddingStart="20dp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/inputContactNo"
+            android:inputType="phone"
+            android:layout_width="match_parent" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="5dp"
+            android:hint="@string/label_contact_number"
+            android:paddingStart="20dp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/inputPassword"
+            android:inputType="textPassword"
+            android:layout_width="match_parent" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="5dp"
+            android:hint="@string/label_password"
+            android:paddingStart="20dp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/inputConfirmPassword"
+            android:inputType="textPassword"
+            android:layout_width="match_parent" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="5dp"
+            android:hint="@string/label_confirm_password"
+            android:paddingStart="20dp"
+            android:textStyle="bold" />
+
+
+        <Button
+            android:id="@+id/btnSignUp"
+            android:layout_width="250dp"
+            android:layout_height="70dp"
+            android:layout_marginTop="10dp"
+            android:background="#FFB319"
+            android:text="@string/label_sign_up"
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_already_have_an_account" />
+
+            <TextView
+                android:id="@+id/Login"
+                android:layout_width="wrap_content"
+                android:layout_height="18dp"
+                android:text="@string/label_login"
+                android:textColor="@color/black"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
